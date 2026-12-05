@@ -21,6 +21,8 @@ prompt, a payment), they hand the tab back to you and continue once you click **
 It works in Chrome, Edge, Brave, Arc, Helium, Vivaldi, Opera and Chromium (via the extension), and in Firefox, Firefox
 Developer Edition and Firefox Nightly (beta, directly over WebDriver BiDi, no extension needed).
 
+<p align="center"><img src="brand/out/scenes/browse.svg" alt="GRIM Browse: an agent works in its own tab group and hands sign-ins back to you" width="600"></p>
+
 > **GRIM fork - install from source for now.** The one-line installers and package names below still point at upstream
 > (`opencode.ai/browse/install`, `@opencode/browse`) and would install *upstream's* build, not this fork.
 > Until GRIMSTAC releases exist, build from this repo: `git clone <this repo> && cd browse && bun run setup`.
@@ -310,10 +312,7 @@ Everything is a CLI too: `browse navigate https://example.com` prints the new ta
 
 ## How it works
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/how-dark.png">
-  <img src="assets/how-light.png" alt="Three machines on one bench, cabled in a line: the agent's terminal calling browse, the relay box in the middle, and the computer whose browser the agent drives.">
-</picture>
+<p align="center"><img src="assets/how.svg" alt="The agent's terminal calls browse, the relay passes requests on, and the add-on drives your own browser" width="600"></p>
 
 The agent starts `browse mcp`, a small stdio proxy, which starts the relay on demand and forwards each call to it on
 `127.0.0.1:19988` (or the next free port from 19990–19997 when another program holds it). The extension connects to

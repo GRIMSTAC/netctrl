@@ -94,33 +94,43 @@ def composite(fg,fw,fh,bg,size,pad):
 def b64png(rows,w,h):
     import io,tempfile,os
     p=tempfile.mktemp(suffix=".png");encode(p,w,h,rows);d=open(p,"rb").read();os.remove(p);return base64.b64encode(d).decode()
-os.makedirs("out",exist_ok=True)
-CREAM=hexrgb(C["cream"]);INK=hexrgb(C["ink"])
-w,h,mark=decode(OFF+"GRIMSTAC LOGO WITHOUT TEXT.png")
-markd=recolor_dark(mark,w,CREAM)
-tw,th,full=decode(OFF+"GRIMSTAC LOGO WITH TEXT.png");fulld=recolor_dark(full,tw,CREAM)
-# transparent logos, full size (README / marketing)
-encode("out/logo-mark-light.png",w,h,mark);encode("out/logo-mark-dark.png",w,h,markd)
-encode("out/logo-full-light.png",tw,th,full);encode("out/logo-full-dark.png",tw,th,fulld)
-# icon tiles: master 512, then downscale for the other sizes
-m_dark=composite(markd,w,h,INK,512,72);m_light=composite(mark,w,h,CREAM,512,72)
-def rgb2rgba(rows):return [bytearray(b for i in range(0,len(r),3) for b in (r[i],r[i+1],r[i+2],255)) for r in rows]
-M={"mark":rgb2rgba(m_dark),"mark-light":rgb2rgba(m_light)}
-for name,rows in M.items():
-    encode(f"out/{name}-512.png",512,512,rows)
-    for z in (16,32,48,64,96,128,180,192,256):
-        encode(f"out/{name}-{z}.png",z,z,resize(rows,512,512,z,z))
-# SVG tiles (embed the 512 PNG) + banner SVGs: official mark + block-letter product name
-for name,rows in M.items():
-    open(f"out/{name}.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><image width="512" height="512" href="data:image/png;base64,{b64png(rows,512,512)}"/></svg>\n')
-def banner(dark,second):
-    u=12;fg=C["cream"] if dark else C["ink"];sh=C["shadowDark"] if dark else C["sand"];ms=140
-    mw=round(w*ms/h);src=resize(markd if dark else mark,w,h,mw*2,ms*2)
-    img=b64png(src,mw*2,ms*2)
-    w1=len(word("GRIM")[0])*u;w2=len(word(second)[0])*u;gap=2*u;x0=40+mw+36
-    W=x0+w1+gap+w2+40;H=ms+80;y0=(H-6*u)//2
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}"><image x="40" y="40" width="{mw}" height="{ms}" href="data:image/png;base64,{img}"/><g shape-rendering="crispEdges">'+wordmark("GRIM",C["copper"],sh,u,x0,y0)+wordmark(second,fg,sh,u,x0+w1+gap,y0)+"</g></svg>\n"
-for nm,wd in (("","CODE"),("-browse","BROWSE"),("-agents","AGENTS")):
-    for dk in (True,False):
-        open(f"out/logo{nm}-{'dark' if dk else 'light'}.svg","w").write(banner(dk,wd))
-print(sorted(os.listdir("out")))
+def main():
+    os.makedirs("out",exist_ok=True)
+    CREAM=hexrgb(C["cream"]);INK=hexrgb(C["ink"])
+    w,h,mark=decode(OFF+"GRIMSTAC LOGO WITHOUT TEXT.png")
+    markd=recolor_dark(mark,w,CREAM)
+    tw,th,full=decode(OFF+"GRIMSTAC LOGO WITH TEXT.png");fulld=recolor_dark(full,tw,CREAM)
+    # transparent logos, full size (README / marketing)
+    encode("out/logo-mark-light.png",w,h,mark);encode("out/logo-mark-dark.png",w,h,markd)
+    encode("out/logo-full-light.png",tw,th,full);encode("out/logo-full-dark.png",tw,th,fulld)
+    # icon tiles: master 512, then downscale for the other sizes
+    m_dark=composite(markd,w,h,INK,512,72);m_light=composite(mark,w,h,CREAM,512,72)
+    def rgb2rgba(rows):return [bytearray(b for i in range(0,len(r),3) for b in (r[i],r[i+1],r[i+2],255)) for r in rows]
+    M={"mark":rgb2rgba(m_dark),"mark-light":rgb2rgba(m_light)}
+    if os.environ.get("GRIM_1024"):encode("out/mark-1024.png",1024,1024,rgb2rgba(composite(markd,w,h,INK,1024,144)))
+    for name,rows in M.items():
+        encode(f"out/{name}-512.png",512,512,rows)
+        for z in (16,32,48,64,96,128,180,192,256):
+            encode(f"out/{name}-{z}.png",z,z,resize(rows,512,512,z,z))
+    # SVG tiles (embed the 512 PNG) + banner SVGs: official mark + block-letter product name
+    import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import vector_logo as VL
+    for name,dark in (("mark",True),("mark-light",False)):
+        sc=368/VL.VIEWBOX[2];tx=(512-VL.VIEWBOX[2]*sc)/2-VL.VIEWBOX[0]*sc;ty=(512-VL.VIEWBOX[3]*sc)/2-VL.VIEWBOX[1]*sc
+        open(f"out/{name}.svg","w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="{C["ink"] if dark else C["cream"]}"/><g transform="translate({tx:.2f} {ty:.2f}) scale({sc:.5f})">{VL.mark_svg_inner(C["cream"] if dark else C["ink"])}</g></svg>\n')
+    open("out/vector-mark-light.svg","w").write(VL.mark_svg());open("out/vector-mark-dark.svg","w").write(VL.mark_svg(ink=C["cream"]))
+    def banner(dark,second):
+        u=12;fg=C["cream"] if dark else C["ink"];sh=C["shadowDark"] if dark else C["sand"];ms=140
+        mw=round(VL.VIEWBOX[2]*ms/VL.VIEWBOX[3]);sc=ms/VL.VIEWBOX[3]
+        w1=len(word("GRIM")[0])*u;w2=len(word(second)[0])*u;gap=2*u;x0=40+mw+36
+        W=x0+w1+gap+w2+40;H=ms+80;y0=(H-6*u)//2
+        mk=f'<g transform="translate({40-VL.VIEWBOX[0]*sc:.2f} {40-VL.VIEWBOX[1]*sc:.2f}) scale({sc:.5f})">{VL.mark_svg_inner(fg)}</g>'
+        return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{mk}<g shape-rendering="crispEdges">'+wordmark("GRIM",C["copper"],sh,u,x0,y0)+wordmark(second,fg,sh,u,x0+w1+gap,y0)+"</g></svg>\n"
+    for nm,wd in (("","CODE"),("-browse","BROWSE"),("-agents","AGENTS")):
+        for dk in (True,False):
+            open(f"out/logo{nm}-{'dark' if dk else 'light'}.svg","w").write(banner(dk,wd))
+    print(sorted(os.listdir("out")))
+
+
+if __name__=="__main__":
+    main()
