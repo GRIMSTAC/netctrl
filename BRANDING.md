@@ -11,7 +11,7 @@ It is the browser/computer-use layer of **GRIMSTAC Connect / Use**, and sits bes
 | README banner, "how it works" scene (replaces upstream's isometric art) | `assets/`, `brand/` |
 | **Own extension identity**: new signing key + extension ID | `public/manifest.json` `key`, dev ID in `cli/src/protocol.ts`, `src/agent-relay/protocol.ts`, `cli/src/paths.ts`, relay Rust crates |
 | **No upstream update channel** (see below) | `update.rs`, `cli/src/paths.ts`, `cli/src/update/release-service.ts`, `install`, `install.ps1` |
-| Install/clone strings point at this repo (owner placeholder `GRIM_OWNER`, filled in by `push-to-github.sh`) | `src/status/install.ts`, `package.json`s, `scripts/`, `.github/` |
+| Install/clone strings point at this repo (owner placeholder `GRIMSTAC`, filled in by `push-to-github.sh`) | `src/status/install.ts`, `package.json`s, `scripts/`, `.github/` |
 | `netctrl` command alias (npm bin) | `cli/package.json`, `rust/npm/package.json` |
 
 **Not renamed on purpose:** the `browse` binary, the `browse` MCP server name, `OPENCODE_BROWSER_*` env vars (still honoured as a fallback) and the

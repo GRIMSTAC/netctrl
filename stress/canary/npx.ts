@@ -1,7 +1,7 @@
 import path from "node:path"
 import { command, type Evidence } from "./results.ts"
 
-const issue = "https://github.com/GRIM_OWNER/netctrl/pull/54"
+const issue = "https://github.com/GRIMSTAC/netctrl/pull/54"
 
 /** Keep the failure and its evidence. Only the specific pre-fix, same-release build skew is nonblocking. */
 export async function knownNpxSkew(text: string, npmVersion: string, relay: { version: string; buildId: string }) {

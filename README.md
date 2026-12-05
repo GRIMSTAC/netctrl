@@ -25,7 +25,7 @@ Developer Edition and Firefox Nightly (beta, directly over WebDriver BiDi, no ex
 
 > **NETCTRL: install from source for now.** The installers, package names and release links in this section are upstream's
 > (`opencode.ai/browse/install`, `@opencode/browse`, `anoma.ly`) and would install *upstream's* build, not NETCTRL. NETCTRL has no
-> release channel yet: build from this repo with `git clone https://github.com/GRIM_OWNER/netctrl && cd netctrl && bun run setup`.
+> release channel yet: build from this repo with `git clone https://github.com/GRIMSTAC/netctrl && cd netctrl && bun run setup`.
 > The `browse` command and MCP server name are unchanged (`netctrl` is an alias); see [BRANDING.md](BRANDING.md).
 
 ## Install

@@ -421,7 +421,7 @@ download_npm() (
 # docs/protocol.md). The manifest names the file for this target; its size and SHA-256 must match before it is used.
 download_release() (
     service="${NETCTRL_RELEASE_SERVICE:-${OPENCODE_BROWSER_RELEASE_SERVICE:-}}"
-    [ -n "$service" ] || fail "NETCTRL has no binary release channel yet. Build from source: git clone https://github.com/GRIM_OWNER/netctrl && cd netctrl && bun run setup (or set NETCTRL_RELEASE_SERVICE to a GRIMSTAC release service)"
+    [ -n "$service" ] || fail "NETCTRL has no binary release channel yet. Build from source: git clone https://github.com/GRIMSTAC/netctrl && cd netctrl && bun run setup (or set NETCTRL_RELEASE_SERVICE to a GRIMSTAC release service)"
     service="${service%/}"
     case "$service" in
         */release) origin="${service%/release}" ;;
