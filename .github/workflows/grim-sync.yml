@@ -1,0 +1,32 @@
+# Weekly: merge upstream into sync/upstream and open a PR to main. On conflicts it opens an issue instead (never auto-resolves).
+# Repo setting needed once: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: grim-sync-upstream
+on:
+  schedule: [{ cron: "17 21 * * 0" }]
+  workflow_dispatch: {}
+permissions: { contents: write, pull-requests: write, issues: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, ref: main }
+      - name: Merge upstream and open PR
+        run: |
+          git config user.name "grimstac-sync"; git config user.email "sync@grimstac.invalid"
+          . .grim/upstream.env
+          git config merge.ours.driver true
+          git remote add upstream "$UPSTREAM_URL" 2>/dev/null || true
+          git fetch upstream --tags --force
+          if git merge-base --is-ancestor "upstream/$UPSTREAM_BRANCH" HEAD; then echo "up to date"; exit 0; fi
+          git checkout -B sync/upstream
+          if ! git merge --no-edit "upstream/$UPSTREAM_BRANCH"; then
+            files="$(git diff --name-only --diff-filter=U | sed 's/^/- /')"
+            gh issue create --title "Upstream sync has conflicts" --body "Run \`.grim/sync-upstream.sh\` locally and resolve:"$'\n\n'"$files" || true
+            exit 1
+          fi
+          status=ok; .grim/brand-check.sh || status=FAILED
+          git push -f origin sync/upstream
+          body="Automated merge of upstream/$UPSTREAM_BRANCH. Brand check: $status."
+          gh pr create --base main --head sync/upstream --title "Sync upstream" --body "$body" || gh pr edit sync/upstream --body "$body"

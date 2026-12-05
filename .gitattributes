@@ -1,0 +1,4 @@
+
+# GRIM brand files: keep ours if upstream edits them too (driver registered by .grim/sync-upstream.sh)
+public/icons/* merge=ours
+assets/banner-*.svg merge=ours

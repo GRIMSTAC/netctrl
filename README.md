@@ -1,7 +1,12 @@
+<p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="browse: let your AI agents use your real browser. An isometric desk computer whose screen shows a web browser with an agent's tab group, cabled to a small relay box.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="GRIM Browse" height="120">
 </picture>
+</p>
+
+**GRIM Browse** is the browser layer of GRIMSTAC Connect / Use: a GRIMSTAC fork of
+[anomalyco/browse](https://github.com/anomalyco/browse) (MIT). See [BRANDING.md](BRANDING.md) for what differs from upstream.
 
 Let your AI agents use your real browser: your tabs, your logins, your extensions. A small native MCP server, with a
 Chromium extension and direct WebDriver BiDi support for Firefox-family browsers (beta), for
@@ -15,6 +20,10 @@ prompt, a payment), they hand the tab back to you and continue once you click **
 
 It works in Chrome, Edge, Brave, Arc, Helium, Vivaldi, Opera and Chromium (via the extension), and in Firefox, Firefox
 Developer Edition and Firefox Nightly (beta, directly over WebDriver BiDi, no extension needed).
+
+> **GRIM fork - install from source for now.** The one-line installers and package names below still point at upstream
+> (`opencode.ai/browse/install`, `@opencode/browse`) and would install *upstream's* build, not this fork.
+> Until GRIMSTAC releases exist, build from this repo: `git clone <this repo> && cd browse && bun run setup`.
 
 ## Install
 

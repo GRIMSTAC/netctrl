@@ -76,6 +76,7 @@ impl Mode {
     }
 }
 
+/// GRIM fork: auto-update defaults to Off because RELEASE_SERVICE below is upstream's; a fork must not replace itself with upstream builds.
 /// OPENCODE_BROWSER_AUTO_UPDATE (or OPENCODE_BROWSER_UPDATE_CHECK=0) fixes the mode over the stored one.
 pub fn override_mode() -> Option<Mode> {
     std::env::var("OPENCODE_BROWSER_AUTO_UPDATE").ok().and_then(|v| Mode::parse(&v)).or_else(|| {
@@ -84,7 +85,7 @@ pub fn override_mode() -> Option<Mode> {
 }
 
 pub fn stored_mode() -> Mode {
-    state().get("mode").and_then(Value::as_str).and_then(Mode::parse).unwrap_or(Mode::On)
+    state().get("mode").and_then(Value::as_str).and_then(Mode::parse).unwrap_or(Mode::Off)
 }
 
 pub fn effective_mode() -> Mode {
