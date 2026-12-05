@@ -15,7 +15,7 @@ export const extensionCapabilityTabWindows = "tab-windows"
 /** The extension can hold a tab past its own idle cleanup (`tabs.keepOpen`, `keepOpen` on `tabs.create`). */
 export const extensionCapabilityKeepOpen = "keep-open"
 
-export const unpackedExtensionId = "afeafocngkodbmaipcngoamamfmekgfo"
+export const unpackedExtensionId = "fndbelfjbammajldendlnpjcgdnnifmk"
 export const unpackedReloadAdvice = "Reload browse on your browser's extensions page (↻)."
 // A close reason, not an RPC. Older workers just see extension-older; newer workers verify the build locally.
 export const checkoutReloadPrefix = "Extension protocol incompatible: extension-older; reload "

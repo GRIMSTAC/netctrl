@@ -115,7 +115,7 @@ node stress/installed.ts [--user curl] [--port 19988] [--debug-port 9222] [--ext
 ```
 
 The extension folders under `~/u/ext-*` are the release zips with the store's public key added to `manifest.json`, so
-loaded unpacked they get the store id (`mfnicocicmmlkpjnaffgihfjhdgjkdjg`), which is the only store origin the relay
+loaded unpacked they get the store id (`loagjlnhmkembjhbajfaalphficadgfl`), which is the only store origin the relay
 accepts. Get the key from the store's CRX header (`clients2.google.com/service/update2/crx?…x=id%3D<id>%26uc`,
 CRX3 `sha256_with_rsa.public_key`). Several users can run side by side on different relay ports and debugging ports.
 

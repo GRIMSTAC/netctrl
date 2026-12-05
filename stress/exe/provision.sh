@@ -61,7 +61,7 @@ bun --version
 
 log "browse checkout"
 if [[ ! -d "$REPO/.git" && "${BROWSE_SKIP_CLONE:-0}" != 1 ]]; then
-  git clone https://github.com/anomalyco/browse.git "$REPO"
+  git clone https://github.com/GRIM_OWNER/netctrl.git "$REPO"
 fi
 cd "$REPO"
 # `setup` builds the extension and CLI, writes the pairing file into dist/, and adds the MCP server to the box's own

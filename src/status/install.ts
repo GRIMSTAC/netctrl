@@ -1,8 +1,8 @@
 // The one-line browse installers (served at opencode.ai/browse/install and install.ps1). This browser's own computer
 // gets the lines for its system; another computer's relay is usually a Mac or Linux box, so it gets the shell ones.
-const SHELL = "curl -fsSL https://opencode.ai/browse/install | bash"
-const POWERSHELL = "irm https://opencode.ai/browse/install.ps1 | iex"
-const NPM = "npx @opencode/browse install"
+const SHELL = "git clone https://github.com/GRIM_OWNER/netctrl && cd netctrl && bun run setup"
+const POWERSHELL = "git clone https://github.com/GRIM_OWNER/netctrl && cd netctrl && bun run setup"
+const NPM = "git clone https://github.com/GRIM_OWNER/netctrl && cd netctrl && bun run setup"
 
 const windows = typeof navigator !== "undefined" && /Windows/i.test(navigator.userAgent)
 

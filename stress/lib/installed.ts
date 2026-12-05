@@ -11,7 +11,7 @@ import { sleep } from "./env.ts"
 import { McpClient } from "./mcp.ts"
 
 /** The Chrome Web Store item (cli/src/paths.ts PUBLIC_STORE_ID); the release zip gets its key, so this is its id. */
-export const STORE_EXTENSION_ID = "mfnicocicmmlkpjnaffgihfjhdgjkdjg"
+export const STORE_EXTENSION_ID = "loagjlnhmkembjhbajfaalphficadgfl"
 export const CHROME = process.env.BROWSE_STRESS_CHROME ?? path.join(os.homedir(), "chrome-for-testing/current")
 export const DISPLAY = process.env.DISPLAY ?? ":99"
 

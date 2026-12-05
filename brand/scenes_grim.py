@@ -75,7 +75,7 @@ if __name__ == "__main__":
                    ("agents", "Incoming work goes to an agent, which drafts, books and files; people approve"),
                    ("gates", "Every agent action is checked and recorded: request, identity, policy, approval, action"),
                    ("autonomy", "Autonomy is earned with evidence: assist, act with approval, act within limits"),
-                   ("browse", "GRIM Browse: an agent works in its own tab group and hands sign-ins back to you"),
+                   ("browse", "NETCTRL: an agent works in its own tab group and hands sign-ins back to you"),
                    ("how", "The agent's terminal calls browse, the relay passes requests on, and the add-on drives your own browser"),
                    ("pipeline", "Brief, architecture, build, test, release: AI-assisted, human signed off")):
         open(f"out/scenes/{n}.svg", "w").write(render(n, lbl))

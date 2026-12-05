@@ -1,11 +1,11 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="GRIM Browse" height="120">
+  <img src="assets/banner-light.svg" alt="NETCTRL" height="120">
 </picture>
 </p>
 
-**GRIM Browse** is the browser layer of GRIMSTAC Connect / Use: a GRIMSTAC fork of
+**NETCTRL** is GRIMSTAC's browser-control layer (GRIMSTAC Connect / Use) - agents using your real browser - a GRIMSTAC fork of
 [anomalyco/browse](https://github.com/anomalyco/browse) (MIT). See [BRANDING.md](BRANDING.md) for what differs from upstream.
 
 Let your AI agents use your real browser: your tabs, your logins, your extensions. A small native MCP server, with a
@@ -21,11 +21,12 @@ prompt, a payment), they hand the tab back to you and continue once you click **
 It works in Chrome, Edge, Brave, Arc, Helium, Vivaldi, Opera and Chromium (via the extension), and in Firefox, Firefox
 Developer Edition and Firefox Nightly (beta, directly over WebDriver BiDi, no extension needed).
 
-<p align="center"><img src="brand/out/scenes/browse.svg" alt="GRIM Browse: an agent works in its own tab group and hands sign-ins back to you" width="600"></p>
+<p align="center"><img src="brand/out/scenes/browse.svg" alt="NETCTRL: an agent works in its own tab group and hands sign-ins back to you" width="600"></p>
 
-> **GRIM fork - install from source for now.** The one-line installers and package names below still point at upstream
-> (`opencode.ai/browse/install`, `@opencode/browse`) and would install *upstream's* build, not this fork.
-> Until GRIMSTAC releases exist, build from this repo: `git clone <this repo> && cd browse && bun run setup`.
+> **NETCTRL: install from source for now.** The installers, package names and release links in this section are upstream's
+> (`opencode.ai/browse/install`, `@opencode/browse`, `anoma.ly`) and would install *upstream's* build, not NETCTRL. NETCTRL has no
+> release channel yet: build from this repo with `git clone https://github.com/GRIM_OWNER/netctrl && cd netctrl && bun run setup`.
+> The `browse` command and MCP server name are unchanged (`netctrl` is an alias); see [BRANDING.md](BRANDING.md).
 
 ## Install
 

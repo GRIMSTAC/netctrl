@@ -156,7 +156,7 @@ older installers: relative `url`s, flat target objects, and `release.version` be
    stable channel, and the installer has no stable manifest to read.
 3. **Chrome Web Store item.** The API can't create items, so create it in the
    [developer dashboard](https://chrome.google.com/webstore/devconsole) with Anomaly's publisher (or reuse
-   `mfnicocicmmlkpjnaffgihfjhdgjkdjg` if it's Anomaly's): upload the zip from `bun run release:check`, fill in the
+   `loagjlnhmkembjhbajfaalphficadgfl` if it's Anomaly's): upload the zip from `bun run release:check`, fill in the
    listing from [store/listing.md](store/listing.md), set it **Public**. Then the repository variables (IDs, not
    secrets): `gh variable set CWS_PUBLISHER_ID --body <id>` and `gh variable set CWS_ITEM_ID --body <id>`.
 4. **Chrome Web Store API.** In an Anomaly Google Cloud project enable the Chrome Web Store API, set the OAuth consent

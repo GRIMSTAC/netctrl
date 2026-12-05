@@ -8,7 +8,7 @@ use serde_json::Value;
 
 use crate::setup::home;
 
-pub const STORE_ID: &str = "mfnicocicmmlkpjnaffgihfjhdgjkdjg";
+pub const STORE_ID: &str = "loagjlnhmkembjhbajfaalphficadgfl";
 
 pub fn store_id() -> String {
     std::env::var("OPENCODE_BROWSER_STORE_ID")
@@ -243,7 +243,7 @@ pub fn open_default(url: &str) -> bool {
 mod tests {
     use super::*;
 
-    const STORE: &str = "mfnicocicmmlkpjnaffgihfjhdgjkdjg";
+    const STORE: &str = "loagjlnhmkembjhbajfaalphficadgfl";
     const UNPACKED: &str = "abcdefghijklmnopabcdefghijklmnop";
 
     fn write(path: &Path, bytes: &[u8]) {

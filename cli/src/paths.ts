@@ -244,7 +244,7 @@ const STORE_ITEM_ID = /^[a-p]{32}$/
  * browse's public Chrome Web Store item (the CWS_ITEM_ID repository variable, RELEASING.md). A checkout, or a package
  * built without one, still points users at this item: every channel installs browse from the store.
  */
-export const PUBLIC_STORE_ID = "mfnicocicmmlkpjnaffgihfjhdgjkdjg"
+export const PUBLIC_STORE_ID = "loagjlnhmkembjhbajfaalphficadgfl"
 
 export type StoreConfig = {
   /** The public store item, when the release that built this package was configured with one. */
@@ -266,8 +266,9 @@ export function storeConfig(env: NodeJS.ProcessEnv = process.env, baked = global
 /** The unpacked extension zip a dev build was built with: content-addressed on the release service, so exactly these bytes. */
 export type DevExtension = { readonly file: string; readonly sha256: string; readonly size: number }
 
-/** Anomaly's release service (github.com/anomalyco/release), where every push to dev publishes the dev extension. */
-export const RELEASE_SERVICE = "https://anoma.ly/release"
+/** NETCTRL has no release service yet. `.invalid` is a reserved TLD that never resolves, so an update check fails closed instead of
+ * pulling upstream's (Anomaly's anoma.ly) builds into this fork. Set NETCTRL_RELEASE_SERVICE (must end in /release) once GRIMSTAC hosts one. */
+export const RELEASE_SERVICE = "https://releases.netctrl.invalid/release"
 
 /** The dev extension this package was built with; undefined for stable releases and checkouts. */
 export function devExtension(baked = globalThis.__OPENCODE_BROWSER_EXTENSION__): DevExtension | undefined {
@@ -276,7 +277,7 @@ export function devExtension(baked = globalThis.__OPENCODE_BROWSER_EXTENSION__):
 
 /** Where the release service serves a file; OPENCODE_BROWSER_RELEASE_SERVICE points it elsewhere (tests; the sha256 is still checked). */
 export const devExtensionUrl = (extension: DevExtension, env: NodeJS.ProcessEnv = process.env) =>
-  `${(env.OPENCODE_BROWSER_RELEASE_SERVICE || RELEASE_SERVICE).replace(/\/+$/, "")}/browse/files/${extension.sha256}/${extension.file}`
+  `${(env.NETCTRL_RELEASE_SERVICE || env.OPENCODE_BROWSER_RELEASE_SERVICE || RELEASE_SERVICE).replace(/\/+$/, "")}/browse/files/${extension.sha256}/${extension.file}`
 
 /** The folder a dev install's unpacked extension lives in (loaded once with Load unpacked; updates replace its files). */
 export const devExtensionFolder = (root = cacheRoot()) => path.join(root, "extension")

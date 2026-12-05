@@ -26,7 +26,7 @@ export function releaseChannel(channel: string): ReleaseChannel {
 }
 
 export const releaseService = (env: NodeJS.ProcessEnv = process.env) =>
-  (env.OPENCODE_BROWSER_RELEASE_SERVICE?.trim() || RELEASE_SERVICE).replace(/\/+$/, "")
+  (env.NETCTRL_RELEASE_SERVICE?.trim() || env.OPENCODE_BROWSER_RELEASE_SERVICE?.trim() || RELEASE_SERVICE).replace(/\/+$/, "")
 
 // ---- the protocol's manifest and client rules -----------------------------------------------------
 

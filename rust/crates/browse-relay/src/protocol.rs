@@ -41,8 +41,8 @@ pub fn version_keeps_open(version: &str) -> bool {
     numbers >= KEEP_OPEN_SINCE
 }
 
-pub const UNPACKED_EXTENSION_ID: &str = "afeafocngkodbmaipcngoamamfmekgfo";
-pub const PUBLIC_STORE_ID: &str = "mfnicocicmmlkpjnaffgihfjhdgjkdjg";
+pub const UNPACKED_EXTENSION_ID: &str = "fndbelfjbammajldendlnpjcgdnnifmk";
+pub const PUBLIC_STORE_ID: &str = "loagjlnhmkembjhbajfaalphficadgfl";
 pub const DEFAULT_PORT: u16 = 19988;
 /// After 19988; not 19989, which is Browser Control's. Must match the extension's relayFallbackPorts.
 pub const FALLBACK_PORTS: [u16; 8] = [19990, 19991, 19992, 19993, 19994, 19995, 19996, 19997];

@@ -31,7 +31,9 @@ use crate::relay_api::paths;
 use crate::protocol::{self, Decision};
 use crate::{VERSION, session};
 
-const RELEASE_SERVICE: &str = "https://anoma.ly/release";
+// NETCTRL: no default release service. Upstream's (anoma.ly) would replace this fork with upstream builds. Set NETCTRL_RELEASE_SERVICE
+// (must end in /release) to a GRIMSTAC release service; see BRANDING.md "Update channel".
+const RELEASE_SERVICE: &str = "";
 const HOUR: Duration = Duration::from_secs(3600);
 
 /// The release service's name for this build's platform.
@@ -222,7 +224,12 @@ pub enum Check {
 }
 
 fn service() -> String {
-    std::env::var("OPENCODE_BROWSER_RELEASE_SERVICE").ok().filter(|s| !s.trim().is_empty()).unwrap_or_else(|| RELEASE_SERVICE.into()).trim_end_matches('/').to_owned()
+    ["NETCTRL_RELEASE_SERVICE", "OPENCODE_BROWSER_RELEASE_SERVICE"]
+        .iter()
+        .find_map(|name| std::env::var(name).ok().filter(|s| !s.trim().is_empty()))
+        .unwrap_or_else(|| RELEASE_SERVICE.into())
+        .trim_end_matches('/')
+        .to_owned()
 }
 
 /// The client every update request uses: this install's User-Agent, `timeout`, and the given roots. The platform
@@ -285,6 +292,9 @@ fn get(kind: Kind, url: &str, timeout: Duration, limit: u64) -> anyhow::Result<V
 pub fn check(install: &Install) -> anyhow::Result<Check> {
     let kind = Kind::of(install);
     let channel = channel();
+    if service().is_empty() {
+        bail!("this NETCTRL build has no update channel (set NETCTRL_RELEASE_SERVICE), update from source instead: git pull && bun run setup");
+    }
     let body = get(kind, &format!("{}/browse/cli/{channel}.json", service()), Duration::from_secs(30), 1024 * 1024)?;
     let body = String::from_utf8(body).context("the release manifest isn't text")?;
     let target = target();
@@ -314,7 +324,7 @@ fn file_url(url: &str) -> anyhow::Result<String> {
         return Ok(url.to_owned());
     }
     let service = service();
-    let origin = service.strip_suffix("/release").context("OPENCODE_BROWSER_RELEASE_SERVICE must end in /release")?;
+    let origin = service.strip_suffix("/release").context("NETCTRL_RELEASE_SERVICE must end in /release")?;
     if !url.starts_with('/') {
         bail!("unexpected download URL {url}");
     }

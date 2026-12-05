@@ -343,7 +343,7 @@ describe("install with the extension", () => {
   })
 
   test("an installed extension is ready even before the relay runs", () => {
-    const match = { browser: chrome, profile: { dir: "Default", name: "Person 1" }, id: "afeafocngkodbmaipcngoamamfmekgfo" }
+    const match = { browser: chrome, profile: { dir: "Default", name: "Person 1" }, id: "fndbelfjbammajldendlnpjcgdnnifmk" }
     const { outcome, output } = run({ detections: [{ ...none(chrome), enabled: [match] }] })
     expect(outcome).toBe("ready")
     expect(output).toBe("")
@@ -358,7 +358,7 @@ describe("install with the extension", () => {
   })
 
   test("a turned-off extension is reported, not reinstalled", () => {
-    const match = { browser: chrome, profile: { dir: "Default", name: "Person 1" }, id: "afeafocngkodbmaipcngoamamfmekgfo" }
+    const match = { browser: chrome, profile: { dir: "Default", name: "Person 1" }, id: "fndbelfjbammajldendlnpjcgdnnifmk" }
     const { outcome, calls, output } = run({ detections: [{ ...none(chrome), disabled: [match] }] })
     expect(outcome).toBe("off")
     expect(calls.open).toEqual([])
@@ -391,7 +391,7 @@ describe("the store item", () => {
 
   test("a checkout, with no store item baked in, points at browse's public item", () => {
     const { output } = run()
-    expect(output).toContain("https://chromewebstore.google.com/detail/mfnicocicmmlkpjnaffgihfjhdgjkdjg")
+    expect(output).toContain("https://chromewebstore.google.com/detail/loagjlnhmkembjhbajfaalphficadgfl")
     expect(output).not.toContain("unpacked")
   })
 })
@@ -423,7 +423,7 @@ describe("pairing the store build", () => {
   })
 
   test("never hands the code to an extension that isn't a configured store item", () => {
-    const { outcome, opened } = pair([{ ...none(chrome), enabled: [{ browser: chrome, profile, id: "afeafocngkodbmaipcngoamamfmekgfo" }] }])
+    const { outcome, opened } = pair([{ ...none(chrome), enabled: [{ browser: chrome, profile, id: "fndbelfjbammajldendlnpjcgdnnifmk" }] }])
     expect(outcome).toBe("none")
     expect(opened).toEqual([])
   })

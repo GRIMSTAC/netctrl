@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "GRIM Browse",
+  "name": "NETCTRL",
   "description": "Lets your coding agent use your real browser: open and drive tabs, take screenshots, and hand logins back to you.",
   "version": "0.3.1",
   "minimum_chrome_version": "125",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjWdgsBDUPCHO2u5bq3/Us1sLm+kiehLZBL0HIu3stwivGW+bgCDsD8KAEMFJcY04u3iudffTeEGdEe8pQfL7BSNRvyslszmvJrsoP7bVUKXrnRTw3CUsRjnwbqMoMElwegiCFUXPnqQ9ZeA2NGEhmWMyDXqqZxOo0z2q66GTgz9McbXOBK2QXYBPjUWxud814wSrE1lIQ2G58nQVeZenI3/PXZ4f1SACn6SdkiCR44NZwz89I1ISxftongLDED/1dlnivqJBzAtN1s2i+jWplLtOmLJJkh1LQ2jP3gWvYY1zT2RHJIw874SSrrhFt4Hguvo/L0Ge7ixvGp5tDAP2wwIDAQAB",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAni6M6uR8E9aneWs1wnB/CzRHdEpISDPPgFMK8Y3kO3Y7YPgO5U1uw+dNlg5Xc9/nGKtHvbtzNhCC4Kp132Uq5TQ3xXvsYQWpjb2BIugaYa19DL+hNPSzZMuC8HkgEhBaftYLvcdRWoOcYqmejpPHKD0Ao+SY0gjamHMbv+T4nmlLD5IqD0rID0k2USDPrzblskUexpaooaQ0Kh2X2bFLfaHll4CtY9Er9t7Bk4asC/TcSEtv5peTQH7XLRreCa5LM8vI586gYJ0Er0zJ5HEbn1nDpPtRU7qHtx0pUCsxG1h0SEzR7dzI2wl3BwIyMnc/YJA1idmf0xDycdOraSJYrwIDAQAB",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -12,7 +12,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "GRIM Browse · Click to let agents use this tab",
+    "default_title": "NETCTRL · Click to let agents use this tab",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png"

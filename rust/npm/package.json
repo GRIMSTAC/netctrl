@@ -5,6 +5,7 @@
   "license": "MIT",
   "bin": {
     "browse": "dist/cli.mjs",
+    "netctrl": "dist/cli.mjs",
     "opencode-browser": "dist/cli.mjs",
     "opencode-browser-cli": "dist/cli.mjs"
   },
@@ -16,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/browse.git",
+    "url": "git+https://github.com/GRIM_OWNER/netctrl.git",
     "directory": "rust"
   },
   "publishConfig": {
