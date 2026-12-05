@@ -71,7 +71,7 @@ def render(name, label=""):
 
 if __name__ == "__main__":
     os.makedirs("out/scenes", exist_ok=True)
-    for n, lbl in (("code", "GRIM CODE: an agent edits your repositories using your local models; you approve the changes"),
+    for n, lbl in (("code", "GRIM-WORKS engineering: an agent edits your repositories using your local models; you approve the changes"),
                    ("agents", "Incoming work goes to an agent, which drafts, books and files; people approve"),
                    ("gates", "Every agent action is checked and recorded: request, identity, policy, approval, action"),
                    ("autonomy", "Autonomy is earned with evidence: assist, act with approval, act within limits"),

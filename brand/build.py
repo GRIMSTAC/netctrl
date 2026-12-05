@@ -5,7 +5,7 @@ import os, struct, zlib
 C=dict(deep="#161311",ink="#161311",cream="#F7EFE2",sand="#F1E3D0",copper="#CB6D37",shadowDark="#3A332C")
 G=dict(G=["█▀▀▀","█_^█","▀▀▀▀"],R=["█▀▀█","█▀▀▄","▀__▀"],I=["▀█▀▀","_█__","▀▀▀▀"],M=["█▀▄▀█","█___█","▀___▀"],
  C=["█▀▀▀","█___","▀▀▀▀"],O=["█▀▀█","█__█","▀▀▀▀"],D=["█▀▀▄","█__█","▀▀▀▀"],E=["█▀▀▀","█▀▀_","▀▀▀▀"],
- B=["█▀▀▄","█▀▀▄","▀▀▀▀"],W=["█___█","█_█_█","▀▀▀▀▀"],S=["█▀▀▀","▀▀▀▄","▀▀▀▀"],A=["█▀▀█","█▀▀█","▀__▀"],N=["█▀▄█","█_▀█","▀__▀"],T=["▀▀█▀▀","__█__","__▀__"],L=["█___","█___","▀▀▀▀"])
+ B=["█▀▀▄","█▀▀▄","▀▀▀▀"],W=["█___█","█_█_█","▀▀▀▀▀"],S=["▄▀▀▀","_▀▀▄","▀▀▀_"],A=["█▀▀█","█▀▀█","▀__▀"],N=["█▀▄█","█_▀█","▀__▀"],T=["▀▀█▀▀","__█__","__▀__"],L=["█___","█___","▀▀▀▀"],K=["█_▄▀","█▀▄_","▀__▀"],**{"-":["___","▀▀▀","___"]})
 word=lambda w:[" ".join(G[c][r] for c in w) for r in range(3)]
 def wordmark(w,fg,sh,u,x0,y0):
     o=[]
@@ -121,11 +121,11 @@ def main():
     def banner(dark,second,first="GRIM"):
         u=12;fg=C["cream"] if dark else C["ink"];sh=C["shadowDark"] if dark else C["sand"];ms=140
         mw=round(VL.VIEWBOX[2]*ms/VL.VIEWBOX[3]);sc=ms/VL.VIEWBOX[3]
-        w1=len(word(first)[0])*u;w2=len(word(second)[0])*u;gap=2*u;x0=40+mw+36
+        w1=len(word(first)[0])*u;w2=len(word(second)[0])*u;gap=u if second.startswith("-") else 2*u;x0=40+mw+36
         W=x0+w1+gap+w2+40;H=ms+80;y0=(H-6*u)//2
         mk=f'<g transform="translate({40-VL.VIEWBOX[0]*sc:.2f} {40-VL.VIEWBOX[1]*sc:.2f}) scale({sc:.5f})">{VL.mark_svg_inner(fg)}</g>'
         return f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{mk}<g shape-rendering="crispEdges">'+wordmark(first,C["copper"],sh,u,x0,y0)+wordmark(second,fg,sh,u,x0+w1+gap,y0)+"</g></svg>\n"
-    for nm,f,wd in (("","GRIM","CODE"),("-netctrl","NET","CTRL"),("-agents","GRIM","AGENTS")):
+    for nm,f,wd in (("","GRIM","-WORKS"),("-netctrl","NET","CTRL"),("-agents","GRIM","AGENTS")):
         for dk in (True,False):
             open(f"out/logo{nm}-{'dark' if dk else 'light'}.svg","w").write(banner(dk,wd,f))
     print(sorted(os.listdir("out")))
