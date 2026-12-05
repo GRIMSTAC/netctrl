@@ -26,6 +26,7 @@ jobs:
             gh issue create --title "Upstream sync has conflicts" --body "Run \`.grim/sync-upstream.sh\` locally and resolve:"$'\n\n'"$files" || true
             exit 1
           fi
+          [ -x .grim/post-merge.sh ] && .grim/post-merge.sh || true
           status=ok; .grim/brand-check.sh || status=FAILED
           git push -f origin sync/upstream
           body="Automated merge of upstream/$UPSTREAM_BRANCH. Brand check: $status."

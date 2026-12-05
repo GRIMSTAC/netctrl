@@ -37,5 +37,6 @@ if git merge --no-edit "$target"; then
 else
   echo; echo "CONFLICTS - resolve these, then 'git commit':"; git diff --name-only --diff-filter=U; exit 1
 fi
+[ -x .grim/post-merge.sh ] && .grim/post-merge.sh
 .grim/brand-check.sh
 echo; echo "OK: review/test on branch $br, then: git checkout $FORK_BRANCH && git merge --ff-only $br && git push"

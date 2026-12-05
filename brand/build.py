@@ -16,8 +16,7 @@ def wordmark(w,fg,sh,u,x0,y0):
             if ch=="█": r(x,y,u,2*u,fg)
             elif ch=="▀": r(x,y,u,u,fg)
             elif ch=="▄": r(x,y+u,u,u,fg)
-            elif ch=="_": r(x,y,u,2*u,sh)
-            elif ch=="^": r(x,y,u,2*u,sh); r(x,y,u,u,fg)
+            elif ch=="^": r(x,y,u,u,fg)   # shadow cells ("_") are intentionally not drawn in SVG: cleaner, crisp wordmark
     return "".join(o)
 
 import base64,zlib,struct
